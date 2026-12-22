@@ -4,15 +4,19 @@
 \alias{wd}
 \title{Resolve a working-directory path relative to the user's Dropbox}
 \usage{
-wd(path)
+wd(path, check = TRUE)
 }
 \arguments{
 \item{path}{Character string: path relative to the Dropbox folder, or one
 of the shorthands \code{"k"} (-> \code{"R/kurs"}) or \code{"c"} (-> \code{"Rpack/codeoceanR"}).}
+
+\item{check}{Logical: check that the resolved path exists via
+\code{berryFunctions::checkFile()}? DEFAULT: TRUE}
 }
 \value{
-The resolved path as a character string. Errors (via
-\code{berryFunctions::checkFile()}) if the path does not exist.
+The resolved path as a character string.
+If check=TRUE (default) and the path does not exist, gives an error via
+\code{berryFunctions::checkFile()}.
 }
 \description{
 Construct a path under the local Dropbox folder, trying \verb{C:/Dropbox/}

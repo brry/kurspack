@@ -6,9 +6,12 @@
 #'
 #' @param path Character string: path relative to the Dropbox folder, or one
 #'   of the shorthands `"k"` (-> `"R/kurs"`) or `"c"` (-> `"Rpack/codeoceanR"`).
+#' @param check Logical: check that the resolved path exists via
+#'   `berryFunctions::checkFile()`? DEFAULT: TRUE
 #'
-#' @return The resolved path as a character string. Errors (via
-#'   `berryFunctions::checkFile()`) if the path does not exist.
+#' @return The resolved path as a character string.
+#'   If check=TRUE (default) and the path does not exist, gives an error via
+#'   `berryFunctions::checkFile()`.
 #'
 #' @export
 #'
@@ -16,12 +19,12 @@
 #' \dontrun{
 #' wd("k")
 #' }
-wd <- function(path){
+wd <- function(path, check=TRUE){
 if(path=="k") path <- "R/kurs"
 if(path=="c") path <- "Rpack/codeoceanR"
 db <- "C:/Dropbox/"
 if(!file.exists(db)) db <- gsub("C:", "~", db) # work Macbook path change
 out <- paste0(db, path)
-berryFunctions::checkFile(out)
+if(check) berryFunctions::checkFile(out)
 return(out)
 }
