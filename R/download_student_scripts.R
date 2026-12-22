@@ -37,7 +37,7 @@ parse_codeocean <- function(html) {
   name <- gsub("\\s+", "", name)
 
   # no submissions attribute: student did not solve the exercise
-  if (is.na(attr1("data-submissions"))) return(list(name = name, files = list()))
+  if (is.na(attr1("data-submissions"))) return(list(name = name, files = list(), exercise = NA_character_))
 
   # one inner list per submission; old submissions (e.g. last year) may be present
   subs <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
@@ -64,6 +64,7 @@ parse_codeocean <- function(html) {
 
   list(
     name = name,
+    exercise = exercise,
     files = lapply(files, \(f) list(
       fname = paste0(f$name, ext[as.character(f$file_type_id)]),
       content = f$content
@@ -90,7 +91,7 @@ pbapply::pblapply(1:(n+10), function(i){
 html <- clipr::read_clip()
 parsed <- write_student(parse_codeocean(html), outdir)
 readline(paste0(if(length(parsed$files)) "done for " else "nothing for ",
-                parsed$name, ". ENTER for next: "))
+                parsed$name, " (", parsed$exercise, "). ENTER for next: "))
 })
 
 # remove old files from last year (students not scored this year yet?? CHECK THIS !!!)
