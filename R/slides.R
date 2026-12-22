@@ -4,6 +4,23 @@
 Sys.setenv(OBJC_DISABLE_INITIALIZE_FORK_SAFETY = "YES")
 # https://claude.ai/share/899142f7-2639-40b6-aa74-c16586b74be0
 
+#' List the source files referenced in a course's masterfile
+#'
+#' Determine the masterfile for the course (language/type) of a given
+#' directory, then parse it for the `\\input{...}` lines to list the `.Rnw`
+#' files that make up the slides, in presentation order.
+#'
+#' @param dir Directory identifying the course masterfile to use; must be a
+#'   subfolder of (or be) a folder containing `/kurs` in its path. The
+#'   language/type is inferred from `dir`'s path: `"en"` if it contains
+#'   `"/R_"`, `"py"` if it contains `"/py_"`, `"i"` if it contains `"/i_"`,
+#'   else `"de"`. Default: `"."`.
+#'
+#' @return A list with elements `i` (integer index per file), `name` (slide
+#'   names derived from the filenames), `file` (`.Rnw` file paths), `master`
+#'   (masterfile base name), `masterfile` (masterfile name with extension),
+#'   `lang` (inferred language/type).
+#'
 # All the files sourced in masterfile:
 slides_files <- function(dir="."){ # dir: different masterfile, depending on de/en
 dir <- normalizePath(dir, winslash="/")
@@ -31,6 +48,21 @@ return(list(i=seq_along(f), name=s, file=f2, master=master, masterfile=masterfil
 }
 
 
+#' Remove intermediate compilation files for the course slides
+#'
+#' Delete LaTeX/knitr intermediate files (e.g. `.aux`, `.log`, `.toc`) left
+#' over from compiling the course slides, based on the files listed by
+#' [slides_files()].
+#'
+#' @param pdf Logical: also remove `.pdf` files? Default: `TRUE`.
+#' @param tex Logical: also remove `.tex` files? Default: `TRUE`.
+#' @param f Character vector of file names (without extension handling
+#'   applied yet) to clean up; if `NULL` (default), uses the slide and master
+#'   files from [slides_files()].
+#'
+#' @return Character vector of the files that were removed, or a message
+#'   string if none were found.
+#'
 # remove intermediate files:
 slides_clean <- function(pdf=TRUE, tex=TRUE, f=NULL){
 sf <- slides_files()
@@ -51,6 +83,25 @@ return(f2r)
 }
 
 
+#' Compile all course slides to PDF
+#'
+#' Save all open documents, then knit the child `.Rnw` files (and optionally
+#' the master file) to `.tex` and compile to PDF with `tools::texi2pdf()`,
+#' producing both handout and presentation ("_pres") versions. The compiled
+#' master handout PDF is copied into the shared slides folder, tex log
+#' warnings are reported, and intermediate files can be cleaned up afterwards.
+#'
+#' @param children Logical: also knit/compile the individual child files (not
+#'   just the master file) to PDF? Default: `FALSE`.
+#' @param master Logical: knit/compile the master file (combining all
+#'   children) to PDF? Default: `TRUE`.
+#' @param cleanup Logical: remove intermediate files via [slides_clean()]
+#'   after compiling? Default: `TRUE`.
+#'
+#' @return Invisibly, the output of [slides_clean()] if `cleanup=TRUE`, else
+#'   `NULL`.
+#'
+#' @export
 # Compile all slides:
 slides_knit <- function(children=FALSE, master=TRUE, cleanup=TRUE){
 sf <- slides_files()
@@ -140,6 +191,19 @@ return(invisible(output))
 }
 
 
+#' Compile each lesson slide file individually to find compilation failures
+#'
+#' Knit and compile each individual lesson `.Rnw` file (as listed by
+#' [slides_files()]) to PDF in parallel, in order to diagnose which files
+#' fail to compile, without needing to compile the full master file.
+#'
+#' @param cleanup Logical: remove intermediate files via [slides_clean()]
+#'   after compiling? Default: `TRUE`.
+#'
+#' @return Invisibly, a character vector (named by source file) with the
+#'   error message for each file that failed, or `""` for files that compiled
+#'   successfully. A warning lists the files that failed.
+#'
 # compile all individual lessons to find which files fail:
 slides_diagnostic_knit <- function(cleanup=TRUE){
 sf <- slides_files()$file
@@ -168,6 +232,21 @@ return(invisible(outcome))
 }
 
 
+#' Remove (python) knitr cache files for the current chapter
+#'
+#' Remove cached chunk files in the `cache/` folder belonging to the current
+#' chapter. If `prefix` is not given, it is inferred from the chunk label
+#' prefix of the second chunk (after the setup chunk) in the currently open
+#' `.Rnw` document in RStudio.
+#'
+#' @param prefix Character string: chunk label prefix identifying which cache
+#'   files to remove. If `NULL` (default), inferred from the currently open
+#'   `.Rnw` document via `rstudioapi::documentPath()`.
+#'
+#' @return Invisibly `NULL` (called for its side effect of deleting files); or
+#'   a message string if no matching cache files are found.
+#'
+#' @export
 # remove (python) cache files for current chapter:
 remcache <- function(prefix=NULL)
 {

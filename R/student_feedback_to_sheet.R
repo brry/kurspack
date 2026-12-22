@@ -1,4 +1,32 @@
 
+#' Compile student feedback and append it to a google sheet
+#'
+#' Compile student feedback from the exercise scripts in the `current_week`
+#' folder(s) and append new rows to the "exercise_feedback" google sheet,
+#' after confirmation. Rows with a `(name, ex)` combination already present in
+#' the sheet are skipped.
+#'
+#' Approach: the own submission of the user (`"BerryBoessenkool"`) for each
+#' lesson is treated as a template. It is used to find where the feedback
+#' section in a student's submission starts (the last header line before the
+#' empty `"# "` lines) and where it ends (the first template line after those
+#' empty lines); everything between those two lines in a student's file is
+#' taken as their feedback. For lessons without a usable template (e.g. no own
+#' submission, or no feedback section in it), generic regular expressions are
+#' used as a fallback to locate the feedback section.
+#'
+#' @param partlink Google sheet identifier/URL passed to
+#'   `googlesheets4::read_sheet()` and `googlesheets4::sheet_append()` to read
+#'   from and write to the `"exercise_feedback"` sheet.
+#' @param current_week Character vector of subfolder names (under
+#'   `wd("HPI/grading/StudentExes")`) containing the student exercise scripts
+#'   to compile feedback from.
+#'
+#' @return Invisibly, a data.frame with columns `name`, `ex`, `feedback`,
+#'   `points`, `notes` containing the rows appended to the sheet (or that
+#'   would have been appended, if the user declines).
+#'
+#' @export
 student_feedback_to_sheet <- function(partlink, current_week)
 {
 # Compile student feedback from the exercise scripts in the current_week folder
