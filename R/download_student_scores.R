@@ -7,6 +7,8 @@
 #'   `wd("HPI/grading/StudentExes/tempstats.txt")` as a side effect.
 #' @seealso [upload_student_scores()])
 #' @export
+#' @importFrom stats setNames
+#' @importFrom utils read.table write.table
 #' @param current_week Character string, the week prefix (e.g. `"FP_w01"`)
 #'   used to select relevant score columns.
 #' @param exes data.frame with column `ex` listing possible exercise names.

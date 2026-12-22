@@ -5,6 +5,7 @@
 #'
 #' @return Invisibly, the data.frame of scores read from the temp file.
 #' @export
+#' @importFrom utils read.table
 #' @param partlink Google sheet identifier/URL passed to
 #'   `googlesheets4::read_sheet()` and `googlesheets4::range_write()`.
 #' @param current_week Character string, the week prefix used to check that

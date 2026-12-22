@@ -102,6 +102,8 @@ return(f2r)
 #'   `NULL`.
 #'
 #' @export
+#' @importFrom tools file_ext file_path_sans_ext texi2pdf
+#'
 # Compile all slides:
 slides_knit <- function(children=FALSE, master=TRUE, cleanup=TRUE){
 sf <- slides_files()

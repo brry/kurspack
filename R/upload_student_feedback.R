@@ -27,6 +27,8 @@
 #'   would have been appended, if the user declines).
 #'
 #' @export
+#' @importFrom stats aggregate
+#'
 upload_student_feedback <- function(partlink, current_week)
 {
 # Compile student feedback from the exercise scripts in the current_week folder
