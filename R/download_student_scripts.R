@@ -89,7 +89,12 @@ write_student <- function(parsed, outdir) {
 # actually run the code:
 pbapply::pblapply(1:(n+10), function(i){
 html <- clipr::read_clip()
-parsed <- write_student(parse_codeocean(html), outdir)
+parsed <- tryCatch(parse_codeocean(html), error = \(e) NULL)
+if(is.null(parsed) || is.na(parsed$name)){
+  readline("Wrong clipboard content. Copy html source, then press ENTER for next: ")
+  return(invisible(NULL))
+}
+parsed <- write_student(parsed, outdir)
 readline(paste0(if(length(parsed$files)) "done for " else "nothing for ",
                 parsed$name, " (", parsed$exercise, "). ENTER for next: "))
 })
