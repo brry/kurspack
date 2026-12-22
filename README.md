@@ -1,0 +1,2 @@
+# kurspack
+support course development
