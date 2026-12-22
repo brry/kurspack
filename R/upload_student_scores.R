@@ -1,3 +1,15 @@
+#' Upload student exercise scores to a google sheet
+#'
+#' Read the scores collected by [download_student_scores()] and write them
+#' into the matching student rows/exercise columns of a google sheet.
+#'
+#' @return Invisibly, the data.frame of scores read from the temp file.
+#' @export
+#' @param partlink Google sheet identifier/URL passed to
+#'   `googlesheets4::read_sheet()` and `googlesheets4::range_write()`.
+#' @param current_week Character string, the week prefix used to check that
+#'   all score columns belong to the current week.
+#'
 upload_student_scores <- function(partlink, current_week)
 {
 googlesheets4::local_gs4_quiet()

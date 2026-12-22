@@ -1,4 +1,17 @@
-download_student_scores <- function(partlink, current_week, exes)
+#' Download student exercise scores via clipboard
+#'
+#' Interactively collect per-student exercise scores pasted from the browser
+#' (via `clipr::read_clip()`) and save them to a resumable temp file.
+#'
+#' @return Invisibly `NULL`. Scores are written to
+#'   `wd("HPI/grading/StudentExes/tempstats.txt")` as a side effect.
+#' @seealso [upload_student_scores()])
+#' @export
+#' @param current_week Character string, the week prefix (e.g. `"FP_w01"`)
+#'   used to select relevant score columns.
+#' @param exes data.frame with column `ex` listing possible exercise names.
+#'
+download_student_scores <- function(current_week, exes)
 {
 # Step 3 in 0_analysis.R
 confirm <- function(...) readline(paste0(..., ". ENTER for next: "))
