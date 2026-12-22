@@ -29,7 +29,8 @@ pbapply::pblapply(seq_len(nrow(results)), function(i)
                              data=results[i, exe_cols], reformat=FALSE)
   })
 
-# ToDo: let user check sheet + confirm it's OK, then delete tempfile
+msg <- "Check google sheet. Scores written correctly? Delete tempstats.txt? y/n: "
+if(readline(msg) == "y") file.remove(tempfile)
 
 return(invisible(results))
 }
