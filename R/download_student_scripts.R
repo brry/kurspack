@@ -39,6 +39,12 @@ parse_codeocean <- function(html) {
   # no submissions attribute: student did not solve the exercise
   if (is.na(attr1("data-submissions"))) return(list(name = name, files = list()))
 
+  # date of last scoring run
+  scoring_date <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
+  scoring_date <- max(as.Date(vapply(scoring_date, \(s) s$created_at, "")))
+  tempfile <- wd("HPI/grading/StudentExes/tempdates.txt", FALSE)
+  # ToDo save per student and exercise analogous to download_student_scores
+
   # one inner list per submission; old submissions (e.g. last year) may be present
   subs <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
   # ISO timestamps sort correctly as text
