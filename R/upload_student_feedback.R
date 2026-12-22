@@ -27,7 +27,7 @@
 #'   would have been appended, if the user declines).
 #'
 #' @export
-student_feedback_to_sheet <- function(partlink, current_week)
+upload_student_feedback <- function(partlink, current_week)
 {
 # Compile student feedback from the exercise scripts in the current_week folder
 # and append new rows to the "exercise_feedback" google sheet (after confirmation).

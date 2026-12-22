@@ -1,4 +1,4 @@
-process_student_scores <- function(partlink, current_week, exes, students)
+download_student_scores <- function(partlink, current_week, exes, students)
 {
 # Step 3 in 0_analysis.R
 confirm <- function(...) readline(paste0(..., ". ENTER for next: "))
