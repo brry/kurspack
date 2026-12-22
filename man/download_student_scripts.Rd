@@ -4,9 +4,11 @@
 \alias{download_student_scripts}
 \title{Download student exercise scripts from CodeOcean page sources}
 \usage{
-download_student_scripts(current_week)
+download_student_scripts(n, current_week)
 }
 \arguments{
+\item{n}{Number of links opened - for progress bar}
+
 \item{current_week}{Character string identifying the current week; used as
 subfolder name under \code{wd("HPI/grading/StudentExes/")}. Created if it
 does not yet exist.}
@@ -20,17 +22,6 @@ CodeOcean "External User Statistics" page at a time, and write the latest
 submission's files to disk.
 }
 \details{
-Workflow for each student, as instructed at each loop iteration:
-\enumerate{
-\item In the 0_analysis step 2 output, open a student's CodeOcean "External
-User Statistics" page.
-\item View the page source (e.g. Ctrl+U / Ctrl+D depending on browser/OS).
-\item Select all (Ctrl+A) and copy (Ctrl+C) the HTML source.
-\item Return to R and press Enter to let the loop read the clipboard and
-process the next student.
-\item Close the page source and browser tab (e.g. Ctrl+W twice).
-}
-
 For each page, only the most recent submission (by ISO timestamp) is kept;
 older submissions (e.g. from a previous year) are ignored. If the student
 has not submitted anything, no files are written.
@@ -38,10 +29,4 @@ has not submitted anything, no files are written.
 Each file is written as \code{fname_studentname.ext} into the week's output
 folder, with content written verbatim in binary mode to preserve encoding,
 empty lines, and line endings.
-}
-\examples{
-\dontrun{
-download_student_scripts("R3")
-}
-
 }
