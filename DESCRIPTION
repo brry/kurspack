@@ -1,0 +1,10 @@
+Package: kurspack
+Title: support course development
+Version: 0.0.1
+Date: 2026-12-22
+Authors@R: person("Berry", "Boessenkool", , "berry-b@gmx.de", role = c("aut", "cre"))
+Description: Support the development and analysis of course material.
+License: GPL (>=2)
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
