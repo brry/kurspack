@@ -3,30 +3,24 @@ process_student_scores <- function(partlink, current_week, exes, students)
 # Step 3 in 0_analysis.R
 confirm <- function(...) readline(paste0(..., ". 'done' to write to sheet, ENTER for next: "))
 tempfile <- wd("HPI/grading/StudentExes/tempstats.txt", FALSE)
-# download scores for each student:
+# download scores for each student (can be out of order / silently missing):
 for(i in 1:50){
 vals <- clipr::read_clip()
 if(!grepl("Exercise Statistics for",vals[14])) {confirm("Copy stats content from browser"); next}
 n <- sub("Exercise Statistics for (.*)", "\\1", vals[14])
 vals_cur <- vals[startsWith(vals, paste0("FP_",current_week))]
 if(length(vals_cur)==0) {confirm("Nothing for ",n); next}
-
-vals_cur <- vals_cur[c(6,1:4)] # ToDo: remove this temporary simulation once all works
-
-vals_parts <- strsplit(vals_cur, "\t")
-vals_sep <- as.numeric(sapply(vals_parts, `[`, 2))
-names(vals_sep) <- sub("^FP_(.{3}).*", "\\1", sapply(vals_parts, `[`, 1))
+vals_sep <- as.numeric(sub(".*?\t([0-9.]+).*", "\\1", vals_cur))
+names(vals_sep) <- sub("^FP_(.{3}).*", "\\1", vals_cur)
 vals_possible <- exes$ex[startsWith(exes$ex, current_week)]
-vals_final <- rep(0, length(vals_possible))
-names(vals_final) <- vals_possible
-vals_final[names(vals_sep)] <- vals_sep
-final <- data.frame(name=n,t(vals_final))
+vals_final <- setNames(vals_sep[vals_possible], vals_possible)
+vals_final[is.na(vals_final)] <- 0
+final <- data.frame(name=n, t(vals_final))
 write.table(final, tempfile, append=TRUE, row.names=FALSE)
-
 if(confirm("Done with ",length(vals_sep)," for ",n)=="done") break else next
 } # end of copy-paste-save loop
 
-# write to google sheet:
+# ToDo: write to google sheet:
 
 # row <- which(p$coname==n)+2
 # col <- which(startsWith(colnames(p),current_week))[1]
