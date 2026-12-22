@@ -39,12 +39,6 @@ parse_codeocean <- function(html) {
   # no submissions attribute: student did not solve the exercise
   if (is.na(attr1("data-submissions"))) return(list(name = name, files = list()))
 
-  # date of last scoring run
-  scoring_date <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
-  scoring_date <- max(as.Date(vapply(scoring_date, \(s) s$created_at, "")))
-  tempfile <- wd("HPI/grading/StudentExes/tempdates.txt", FALSE)
-  # ToDo save per student and exercise analogous to download_student_scores
-
   # one inner list per submission; old submissions (e.g. last year) may be present
   subs <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
   # ISO timestamps sort correctly as text
@@ -54,6 +48,19 @@ parse_codeocean <- function(html) {
   files <- Filter(\(f) f$context_id == latest, allfiles)
   types <- lapply(jsonlite::fromJSON(attr1("data-file-types")), jsonlite::fromJSON)
   ext <- setNames(vapply(types, \(t) t$file_extension, ""), vapply(types, \(t) as.character(t$id), ""))
+
+  # date of last scoring run
+  scoring_date <- jsonlite::fromJSON(attr1("data-submissions"), simplifyVector = FALSE)
+  scoring_date <- max(as.Date(vapply(scoring_date, \(s) s$created_at, "")))
+  tempfile <- wd("HPI/grading/StudentExes/tempdates.txt", FALSE)
+  # save scoring date per student + exercise, analogous to download_student_scores
+  exercise <- unique(sub("^(FP\\d+[a-z]*_[A-Za-z]+).*", "\\1", vapply(files, \(f) f$name, "")))
+  if(length(exercise)==0) exercise <- NA_character_
+  if(length(exercise)>1) exercise <- exercise[1] # should not normally happen
+  dates <- if(file.exists(tempfile)) read.table(tempfile, header=TRUE) else NULL
+  if(!is.null(dates)) dates <- dates[!(dates$name==name & dates$exercise==exercise), , drop=FALSE]
+  dates <- rbind(dates, data.frame(name=name, exercise=exercise, date=as.character(scoring_date)))
+  write.table(dates, tempfile, row.names=FALSE) # overwrites file, resumable like tempstats.txt
 
   list(
     name = name,
