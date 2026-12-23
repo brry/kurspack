@@ -49,5 +49,9 @@ pbapply::pblapply(seq_along(row_idx), function(i)
                              data=data.frame(0), reformat=FALSE)
   })
 message("Reset ", length(row_idx), " stale scores to 0.")
+
+msg <- "Check google sheet. Scores set to 0 correctly? Delete tempdates.txt? y/n: "
+if(readline(msg) == "y") file.remove(tempfile)
+
 return(invisible(results))
 }
