@@ -137,14 +137,12 @@ new <- new[order(new$ex, new$name), ]
 new <- data.frame(name = new$name, ex = new$ex, feedback = new$feedback,
                   points = NA_real_, notes = NA_character_)
 
-if(nrow(new) == 0) message("No new feedback rows.") else
-{
-  print(new[, c("name", "ex", "feedback")], right = FALSE)
-  if(readline(paste("Append", nrow(new), "rows to the sheet? (y/n): ")) == "y")
+if(nrow(new) == 0)
   {
-    googlesheets4::sheet_append(partlink, new, "exercise_feedback")
-    message("Appended ", nrow(new), " rows.")
-  } else message("Nothing written.")
-}
+  message("No new feedback rows.")
+  return(invisible(new))
+  }
+googlesheets4::sheet_append(partlink, new, "exercise_feedback")
+message("Appended ", nrow(new), " rows.")
 return(invisible(new))
 } # end of student_feedback_to_sheet
