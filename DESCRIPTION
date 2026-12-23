@@ -1,6 +1,6 @@
 Package: kurspack
 Title: support course development
-Version: 0.0.10
+Version: 0.0.11
 Date: 2026-12-23
 Authors@R: person("Berry", "Boessenkool", , "berry-b@gmx.de", role = c("aut", "cre"))
 Description: Support the development and analysis of course material.

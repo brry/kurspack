@@ -21,7 +21,6 @@ Invisibly, a data.frame with columns \code{name}, \code{ex}, \code{feedback},
 \description{
 Compile student feedback from the exercise scripts in the \code{current_week}
 folder and append new rows to the "exercise_feedback" google sheet.
-Rows with a \verb{(name, ex)} combination already present in the sheet are skipped.
 }
 \details{
 Approach: the own submission of the user (\code{"BerryBoessenkool"}) for each

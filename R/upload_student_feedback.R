@@ -3,7 +3,6 @@
 #'
 #' Compile student feedback from the exercise scripts in the `current_week`
 #' folder and append new rows to the "exercise_feedback" google sheet.
-#' Rows with a `(name, ex)` combination already present in the sheet are skipped.
 #'
 #' Approach: the own submission of the user (`"BerryBoessenkool"`) for each
 #' lesson is treated as a template. It is used to find where the feedback
@@ -29,8 +28,7 @@
 upload_student_feedback <- function(partlink, current_week)
 {
 # Compile student feedback from the exercise scripts in the current_week folder
-# and append new rows to the "exercise_feedback" google sheet (after confirmation).
-# Rows with (name, ex) already in the sheet are skipped.
+# and append new rows to the "exercise_feedback" google sheet.
 #
 # Approach: my own submission (BerryBoessenkool) of each lesson is the template.
 # It tells where the feedback section starts (last header line before the empty "# " lines)
@@ -130,18 +128,10 @@ new$name <- vapply(new$student, first_name, "")
 newnames <- setdiff(new$name, known)
 if(length(newnames)) message("New names not yet in the sheet: ", toString(newnames))
 
-# Skip what is already in the sheet
-done <- paste(fdbk$name, fdbk$ex)
-new <- new[!paste(new$name, new$ex) %in% done, ]
 new <- new[order(new$ex, new$name), ]
 new <- data.frame(name = new$name, ex = new$ex, feedback = new$feedback,
                   points = NA_real_, notes = NA_character_)
 
-if(nrow(new) == 0)
-  {
-  message("No new feedback rows.")
-  return(invisible(new))
-  }
 googlesheets4::sheet_append(partlink, new, "exercise_feedback")
 message("Appended ", nrow(new), " rows.")
 return(invisible(new))
