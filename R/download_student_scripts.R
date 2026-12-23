@@ -103,11 +103,8 @@ readline(paste0(if(length(parsed$files)) "done for " else "nothing for ",
 fn <- dir(outdir, pattern="^FP")
 if(length(fn)>0)
   {
-  # new <- sub("^FP(\\d+[a-z]*)_([A-Za-z]+)_(\\d+)_", "r\\1_\\2\\3_", fn) # if rename wanted
-  # print(data.frame(old=fn,new=new))
   print(fn)
-  browser()
-  if(readline("Remove files as listed above? y/n: ")=="y") unlink(fn) #file.rename(fn, new)
+  if(readline("Remove files as listed above? y/n: ")=="y") unlink(paste0(outdir,"/",fn))
   }
 
 return(invisible(outdir))
