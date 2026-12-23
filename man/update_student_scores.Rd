@@ -4,7 +4,7 @@
 \alias{update_student_scores}
 \title{Update student exercise scores in a google sheet}
 \usage{
-update_student_scores(partlink, current_week, maxdiff = 30)
+update_student_scores(partlink, current_week, maxdiff = 60)
 }
 \arguments{
 \item{partlink}{Google sheet identifier/URL passed to
@@ -13,7 +13,7 @@ update_student_scores(partlink, current_week, maxdiff = 30)
 \item{current_week}{Character string, the week prefix used to check that
 all score columns belong to the current week.}
 
-\item{maxdiff}{Maximum acceptable age of submission (days). DEFAULT: 30}
+\item{maxdiff}{Maximum acceptable age of submission (days). DEFAULT: 60}
 }
 \value{
 Invisibly, the data.frame of dates read from the temp file.
