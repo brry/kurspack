@@ -11,20 +11,17 @@ upload_student_feedback(partlink, current_week)
 \code{googlesheets4::read_sheet()} and \code{googlesheets4::sheet_append()} to read
 from and write to the \code{"exercise_feedback"} sheet.}
 
-\item{current_week}{Character vector of subfolder names (under
-\code{wd("HPI/grading/StudentExes")}) containing the student exercise scripts
-to compile feedback from.}
+\item{current_week}{Subfolder name (under \code{wd("HPI/grading/StudentExes")})
+containing the student exercise scripts to compile feedback from.}
 }
 \value{
 Invisibly, a data.frame with columns \code{name}, \code{ex}, \code{feedback},
-\code{points}, \code{notes} containing the rows appended to the sheet (or that
-would have been appended, if the user declines).
+\code{points}, \code{notes} containing the rows appended to the sheet.
 }
 \description{
 Compile student feedback from the exercise scripts in the \code{current_week}
-folder(s) and append new rows to the "exercise_feedback" google sheet,
-after confirmation. Rows with a \verb{(name, ex)} combination already present in
-the sheet are skipped.
+folder and append new rows to the "exercise_feedback" google sheet.
+Rows with a \verb{(name, ex)} combination already present in the sheet are skipped.
 }
 \details{
 Approach: the own submission of the user (\code{"BerryBoessenkool"}) for each
