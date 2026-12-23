@@ -111,6 +111,7 @@ for(les in unique(lesson))
 }
 keep <- lengths(res) > 0
 cat(basename(d), ":", sum(keep), "of", sum(!isme), "files contain feedback.\n")
+if(sum(keep) == 0) return(invisible(NULL))
 new <- data.frame(student = student[keep],
                   ex = toupper(substr(lesson[keep], 1, 3)), # e.g. R31
                   feedback = sapply(res[keep], paste, collapse = "\n"))
