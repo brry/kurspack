@@ -1,3 +1,4 @@
+if(FALSE){
 # List files changed since a given date, in a given folder, whether the
 # change is committed, still local/uncommitted, or already pushed.
 #
@@ -89,4 +90,5 @@ if (rstudioapi::isAvailable()) {
   rstudioapi::navigateToFile(out_file)
 } else {
   file.edit(out_file)
+}
 }

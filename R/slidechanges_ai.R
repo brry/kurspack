@@ -1,3 +1,4 @@
+if(FALSE){
 # AI-summarized git diffs for Rnw slide files, comparing their state at
 # the date recorded in VARIOUS/OH_video_recording_dates.txt (last time an
 # openHPI video was recorded for that file) against now. Used to see whether a
@@ -220,3 +221,5 @@ show_slide_changes <- function(dates_file = "VARIOUS/OH_video_recording_dates.tx
 }
 
 show_slide_changes(dates_file, selected_week)
+
+}
