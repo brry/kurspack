@@ -16,6 +16,7 @@
 #' @export
 #' @importFrom stats setNames
 #' @importFrom tools file_ext file_path_sans_ext
+#' @importFrom utils read.table write.table
 #'
 #' @param n Number of links opened - for progress bar
 #' @param current_week Character string identifying the current week; used as

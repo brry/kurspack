@@ -19,6 +19,7 @@ importFrom(tools,
   texi2pdf
 )
 importFrom(utils,
+  browseURL,
   read.table,
   write.table
 )

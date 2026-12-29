@@ -5,6 +5,7 @@
 #'
 #' @return Invisibly, the compare URL (also opened in the browser).
 #' @export
+#' @importFrom utils browseURL read.table
 #'
 #' @param current_week Character string identifying the slide, e.g. "R12" or "P13".
 #'
