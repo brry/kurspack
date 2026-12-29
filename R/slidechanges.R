@@ -1,3 +1,13 @@
+#' Open git diff for a slide file since a given week
+#'
+#' Look up the slide file matching `current_week`, open a GitHub compare URL
+#' showing changes since that slide's date, and copy the file path to the clipboard.
+#'
+#' @return Invisibly, the compare URL (also opened in the browser).
+#' @export
+#'
+#' @param current_week Character string identifying the slide, e.g. "R12" or "P13".
+#'
 slidechanges <- function(
     current_week
     ){
